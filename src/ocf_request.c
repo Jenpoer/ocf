@@ -13,7 +13,7 @@
 #include "utils/utils_cache_line.h"
 #include "ocf_env_refcnt.h"
 
-#define OCF_UTILS_RQ_DEBUG 1
+#define OCF_UTILS_RQ_DEBUG 0
 
 #if 1 == OCF_UTILS_RQ_DEBUG
 #define OCF_DEBUG_TRACE(cache) \
