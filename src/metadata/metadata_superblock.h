@@ -11,6 +11,7 @@
 #include <ocf/ocf_def.h>
 #include "metadata_segment.h"
 #include "../promotion/promotion.h"
+#include "ocf_eviction.h"
 
 #define CACHE_MAGIC_NUMBER	0x187E1CA6
 
@@ -53,6 +54,9 @@ struct ocf_superblock_config {
 
 	ocf_promotion_t promotion_policy_type;
 	struct promotion_policy_config promotion[PROMOTION_POLICY_TYPE_MAX];
+
+	ocf_eviction_t eviction_policy_type;
+	struct eviction_policy_config eviction[EVICTION_POLICY_TYPE_MAX];
 
 	/*
 	 * Checksum for each metadata region.
