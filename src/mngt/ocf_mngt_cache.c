@@ -1677,8 +1677,8 @@ static void _ocf_mngt_cache_init(ocf_cache_t cache,
 	 */
 	cache->conf_meta->cache_mode = params->metadata.cache_mode;
 	cache->conf_meta->promotion_policy_type = params->metadata.promotion_policy;
-	// cache->conf_meta->eviction_policy_type = params->metadata.eviction_policy;
-	cache->conf_meta->eviction_policy_type = ocf_eviction_default; // DEBUG
+	cache->conf_meta->eviction_policy_type = params->metadata.eviction_policy;
+	// cache->conf_meta->eviction_policy_type = ocf_eviction_default; // DEBUG
 	__set_cleaning_policy(cache, ocf_cleaning_default);
 
 	/* Init Partitions */
@@ -3938,6 +3938,41 @@ int ocf_mngt_cache_promotion_set_param(ocf_cache_t cache, ocf_promotion_t type,
 	ocf_metadata_end_exclusive_access(&cache->metadata.lock);
 
 	return result;
+}
+
+int ocf_mngt_cache_eviction_set_policy(ocf_cache_t cache, ocf_eviction_t type)
+{
+	int result;
+
+	if (ocf_cache_is_standby(cache))
+		return -OCF_ERR_CACHE_STANDBY;
+
+	if (!ocf_cache_is_device_attached(cache))
+		return -OCF_ERR_CACHE_DETACHED;
+
+	ocf_metadata_start_exclusive_access(&cache->metadata.lock);
+
+	cache->eviction_policy = type;
+
+	ocf_metadata_end_exclusive_access(&cache->metadata.lock);
+
+	return result;
+}
+
+int ocf_mngt_cache_eviction_get_policy(ocf_cache_t cache, ocf_eviction_t *type)
+{
+	OCF_CHECK_NULL(type);
+
+	if (ocf_cache_is_standby(cache))
+		return -OCF_ERR_CACHE_STANDBY;
+
+	ocf_metadata_start_shared_access(&cache->metadata.lock, 0);
+
+	*type = cache->conf_meta->eviction_policy_type;
+
+	ocf_metadata_end_shared_access(&cache->metadata.lock, 0);
+
+	return 0;
 }
 
 int ocf_mngt_cache_reset_fallback_pt_error_counter(ocf_cache_t cache)

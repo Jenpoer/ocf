@@ -1012,6 +1012,31 @@ int ocf_mngt_cache_promotion_get_param(ocf_cache_t cache, ocf_promotion_t type,
 		uint8_t param_id, uint32_t *param_value);
 
 /**
+ * @brief Set eviction policy in given cache
+ *
+ * @attention This changes only runtime state. To make changes persistent
+ *            use function ocf_mngt_cache_save().
+ *
+ * @param[in] cache Cache handle
+ * @param[in] type Eviction policy type
+ *
+ * @retval 0 Policy has been set successfully
+ * @retval Non-zero Error occurred and policy has not been set
+ */
+int ocf_mngt_cache_eviction_set_policy(ocf_cache_t cache, ocf_eviction_t type);
+
+/**
+ * @brief Get eviction policy in given cache
+ *
+ * @param[in] cache Cache handle
+ * @param[out] type Policy type
+ *
+ * @retval 0 success
+ * @retval Non-zero Error occurred and policy type could not be retrieved
+ */
+int ocf_mngt_cache_eviction_get_policy(ocf_cache_t cache, ocf_eviction_t *type);
+
+/**
  * @brief IO class configuration
  */
 struct ocf_mngt_io_class_config {
