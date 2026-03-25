@@ -3967,6 +3967,7 @@ int ocf_mngt_cache_eviction_set_policy(ocf_cache_t cache, ocf_eviction_t type)
 
 	__deinit_eviction_policy(cache);
 
+	cache->conf_meta->eviction_policy_type = type;
 	cache->eviction_policy = type;
 
 	result = __init_eviction_policy(cache);
